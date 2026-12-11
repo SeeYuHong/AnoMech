@@ -10,6 +10,8 @@ namespace AnoMech.Scenarios.Fru;
 public sealed class FruZone : IZone
 {
     public static readonly FruZone Instance = new();
+    // UNVERIFIED: P1's weather and music; no replay of P1 yet, so it keeps the arena's own and plays none.
+    public static readonly Phase P1 = new(Instance, "P1", null, 0);
     public static readonly Phase P2 = new(Instance, "P2", WeatherId.Usurper, BgmId.Usurper,
         arenaMapEffectOverrides: new Dictionary<byte, ushort> { [MapEffect.P2Platform] = 0x1 });
     public static readonly Phase P3 = new(Instance, "P3", WeatherId.Oracle, BgmId.Oracle,

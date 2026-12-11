@@ -36,6 +36,36 @@ public static class FruActions
     private static IEnemyActionEffect ApplyFireResistanceDown(float duration, bool atImpact = false)
         => ApplyStatus(StatusId.FireResistanceDownII, duration, atImpact, amplitude: 72);
 
+    // -- P1 Fall of Faith --
+
+    // ImpactDelay UNVERIFIED for all four: no replay of P1 yet.
+    public static readonly EnemyAction Sinblaze = new(ActionId.Sinblaze)
+    {
+        Effects = [Damage(VulnToMagic, split: Stack(4)), ApplyMagicVuln(3.96f)],
+        Timing = new() { ImpactDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction Sinsmite = new(ActionId.Sinsmite)
+    {
+        Effects = [Damage(VulnToMagic), ApplyMagicVuln(3.96f)],
+        Timing = new() { ImpactDelay = 0.6f },
+    };
+
+    // Fired from the fettered player's own spot, so it leaves them out.
+    public static readonly EnemyAction BowShock = new(ActionId.BowShock)
+    {
+        Area = new() { AdjustTargets = NotHavingStatus(StatusId.FloatingFetters) },
+        Effects = [Damage(VulnToMagic), ApplyMagicVuln(3.96f)],
+        Timing = new() { ImpactDelay = 0.6f },
+    };
+
+    public static readonly EnemyAction BurnishedGlory = new(ActionId.BurnishedGlory)
+    {
+        Cast = new() { AnimationLock = 2.1f },
+        Effects = [Damage()],
+        Timing = new() { ImpactDelay = 0.6f },
+    };
+
     // -- P2 Diamond Dust --
 
     public static readonly EnemyAction DiamondDust = new(ActionId.DiamondDust)
@@ -52,7 +82,9 @@ public static class FruActions
         Timing = new() { ImpactDelay = 1.09f },
     };
 
-    public static readonly EnemyAction ScytheKick = new(ActionId.ScytheKick)
+    public static readonly EnemyAction ScytheKick = ScytheKickDonut(ActionId.ScytheKick);
+
+    private static EnemyAction ScytheKickDonut(uint actionId) => new(actionId)
     {
         Cast = new() { AnimationLock = 2.1f },
         Area = new() { Size = 4f },
@@ -140,6 +172,12 @@ public static class FruActions
     public static readonly EnemyAction TwinStillnessSecond = TwinBack(ActionId.TwinStillnessSecond, 3.1f, 0.9f);
     public static readonly EnemyAction TwinSilenceFirst = TwinBack(ActionId.TwinSilenceFirst, 2.1f, 1.1f);
     public static readonly EnemyAction TwinSilenceSecond = TwinFront(ActionId.TwinSilenceSecond, 3.1f, 0.81f);
+
+    // -- P2 Mirror, Mirror --
+
+    // UNVERIFIED: the mirrors' impact delay; no pull has anyone in their donuts, so it copies the Usurper's.
+    public static readonly EnemyAction ReflectedScytheKickBlue = ScytheKickDonut(ActionId.ReflectedScytheKickBlue);
+    public static readonly EnemyAction ReflectedScytheKickRed = ScytheKickDonut(ActionId.ReflectedScytheKickRed);
 
     // -- P2 Light Rampant --
 

@@ -5,6 +5,8 @@ using AnoMech.Scenarios.Dsr.P5DeathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P5WrathOfTheHeavens;
 using AnoMech.Scenarios.Dsr.P6WrothFlames;
 using AnoMech.Scenarios.Dsr.P7ExaflaresEdge;
+using AnoMech.Scenarios.Fru.P1FallOfFaith;
+using AnoMech.Scenarios.Fru.P2MirrorMirror;
 using AnoMech.Scenarios.Fru.P2DiamondDust;
 using AnoMech.Scenarios.Fru.P2LightRampant;
 using AnoMech.Scenarios.Fru.P3Apocalypse;
@@ -89,7 +91,9 @@ public sealed class ScenarioCatalog
         new UmadP5CelestriadScenario(),
         new UmadP5ExaflaresScenario(),
         new UmadP5ForsakenNull(),
+        new FruP1FallOfFaithScenario(),
         new FruP2DiamondDustScenario(),
+        new FruP2MirrorMirrorScenario(),
         new FruP2LightRampantScenario(),
         new FruP3UltimateRelativityScenario(),
         new FruP3ApocalypseScenario(),

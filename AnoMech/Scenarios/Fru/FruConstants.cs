@@ -63,6 +63,14 @@ public static class FruConstants
         public const uint DiamondDustStart = 0x00020001;
         public const uint DiamondDustEnd = 0x00080004;
 
+        // Mirror, Mirror's mirrors: one slot per edge spot, clockwise from north.
+        public const byte MirrorNorthSlot = 1;
+        public const uint MirrorBlueShow = 0x00020001;
+        public const uint MirrorRedShow = 0x02000100;
+        // Switched on the red mirrors as the blue one fires.
+        public const uint MirrorRedReady = 0x08000001;
+        public const uint MirrorHide = 0x00080004;
+
         // Clockwise from north. UNVERIFIED which slot is which tower: retail switches them in this
         // order, each beside its helper's move onto a tower.
         public const byte LightRampantNorthTower = 9;
@@ -100,8 +108,11 @@ public static class FruConstants
 
     public static class BNpcBaseId
     {
+        public const uint Fatebreaker = 17819;
+        public const uint FatebreakersImage = 17820;
         public const uint UsurperP2 = 17823;
         public const uint FrozenMirror = 17824;
+        public const uint MirrorMirrorMirror = 17825;
         public const uint HolyLight = 17826;
         public const uint OracleP3 = 17831;
         public const uint SorrowsHourglassP3 = 17832;
@@ -130,6 +141,8 @@ public static class FruConstants
 
     public static class BNpcNameId
     {
+        public const uint Fatebreaker = 9707;
+        public const uint FatebreakersImage = 9708;
         public const uint Oracle = 9832;
         public const uint SorrowsHourglass = 9823;
         public const uint DelightsHourglass = 9825;
@@ -141,6 +154,7 @@ public static class FruConstants
         public const uint UsurperAndOracle = 13700;
         public const uint HolyLight = 9318;
         public const uint FrozenMirror = 13554;
+        public const uint MirrorMirrorMirror = 9317;
         public const uint FragmentOfFate = 13559;
         public const uint Pandora = 13561;
     }
@@ -192,6 +206,17 @@ public static class FruConstants
         public const uint OracleReposition = 40117;
         public const uint DrachenArmor = 40186;
 
+        // -- P1 Fall of Faith --
+        public const uint FallOfFaithImage = 40137;
+        public const uint SolemnChargeImage = 40138;
+        public const uint FallOfFaith = 40140;
+        public const uint SolemnCharge = 40141;
+        public const uint Sinsmite = 40142;
+        public const uint BowShock = 40143;
+        public const uint Sinblaze = 40156;
+        public const uint BurnishedGlory = 40170;
+        public const uint FloatingFetters = 40171;
+
         // -- P2 Diamond Dust --
         public const uint MirrorImage = 40180;
         public const uint DiamondDust = 40197;
@@ -211,6 +236,11 @@ public static class FruConstants
         public const uint TwinSilenceFirst = 40194;
         public const uint TwinSilenceSecond = 40195;
         public const uint TwinStillnessSecond = 40196;
+
+        // -- P2 Mirror, Mirror --
+        public const uint MirrorMirror = 40179;
+        public const uint ReflectedScytheKickBlue = 40204;
+        public const uint ReflectedScytheKickRed = 40205;
 
         // -- P2 Light Rampant --
         public const uint LightRampant = 40212;
@@ -322,6 +352,8 @@ public static class FruConstants
 
     public static class StatusId
     {
+        public const ushort Prey = 1051;
+        public const ushort FloatingFetters = 2304;
         public const ushort ThinIce = 911;
         public const ushort Levitation = 1390;
         public const ushort Incurable = 2398;
@@ -371,6 +403,8 @@ public static class FruConstants
 
     public static class TetherId
     {
+        public const ushort FallOfFaithFire = 249;
+        public const ushort FallOfFaithLightning = 287;
         public const ushort ChainsOfEverlastingLight = 110;
         public const ushort CurseOfEverlastingLight = 111;
         public const ushort Slow = 133;
@@ -433,6 +467,9 @@ public static class FruConstants
 
     public static class TimelineId
     {
+        // Fatebreaker's Images, which retail shows and hides with these.
+        public const ushort ImageShow = 7747;
+        public const ushort ImageHide = 7737;
         // Ultimate Relativity's rewind, played by the carry back to each player's Return.
         public const ushort Rewind = 8488;
         // mon_sp/show/mon_sp006, mon_sp/hide/mon_sp008, mon_sp/hide/mon_sp009.
